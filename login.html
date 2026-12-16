@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Apex CloudAttendance</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ======================================================
+     LOGIN PAGE LAYOUT — Split screen
+     ====================================================== -->
+<div class="login-page" role="main">
+
+  <!-- ─── LEFT HERO PANEL ─────────────────────────────── -->
+  <aside class="login-hero" aria-hidden="true">
+    <div class="login-hero-inner">
+
+      <!-- Logo -->
+      <div class="login-logo-box">🎓</div>
+      <h1>Apex <span>Cloud</span>Attendance</h1>
+      <p class="hero-sub">Apex Institute of Engineering &amp; Technology<br />Intelligent Attendance Management Platform</p>
+
+      <!-- Feature highlights -->
+      <div class="hero-features">
+        <div class="hero-feature">
+          <div class="feat-icon">☁️</div>
+          <div>
+            <p>AWS Cloud Architecture</p>
+            <span>S3 · DynamoDB · EC2 · IAM · CloudWatch</span>
+          </div>
+        </div>
+        <div class="hero-feature">
+          <div class="feat-icon">📊</div>
+          <div>
+            <p>Real-Time Analytics</p>
+            <span>Attendance trends, subject-wise breakdown &amp; alerts</span>
+          </div>
+        </div>
+        <div class="hero-feature">
+          <div class="feat-icon">🔒</div>
+          <div>
+            <p>Role-Based Access Control</p>
+            <span>Faculty and Student portals with enforced separation</span>
+          </div>
+        </div>
+        <div class="hero-feature">
+          <div class="feat-icon">📱</div>
+          <div>
+            <p>Fully Responsive</p>
+            <span>Works on desktop, tablet, and mobile devices</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── RIGHT FORM PANEL ─────────────────────────────── -->
+  <section class="login-panel">
+    <div class="login-card" role="form" aria-label="Login form">
+
+      <div class="login-card-header">
+        <!-- Mobile brand (only visible on small screens where hero is hidden) -->
+        <div class="mobile-brand" style="display:none" id="mobileBrand">
+          <div style="font-size:2rem;margin-bottom:.5rem">🎓</div>
+        </div>
+        <h2>Welcome Back! 👋</h2>
+        <p>Sign in to manage your attendance records</p>
+      </div>
+
+      <!-- Role selection tabs -->
+      <div class="role-tabs" role="tablist" aria-label="Select your role">
+        <button
+          class="role-tab active"
+          id="tab-faculty"
+          role="tab"
+          aria-selected="true"
+          aria-controls="form-area"
+          data-role="faculty"
+          onclick="switchRole('faculty')"
+        >
+          👨‍🏫 Faculty
+        </button>
+        <button
+          class="role-tab"
+          id="tab-student"
+          role="tab"
+          aria-selected="false"
+          aria-controls="form-area"
+          data-role="student"
+          onclick="switchRole('student')"
+        >
+          🧑‍🎓 Student
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" novalidate onsubmit="handleLogin(event)">
+        <div id="form-area">
+
+          <!-- Identifier field -->
+          <div class="form-group">
+            <label for="identifier" id="identifierLabel">Email or Faculty ID</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">📧</span>
+              <input
+                type="text"
+                id="identifier"
+                name="identifier"
+                placeholder="Enter email or faculty ID"
+                autocomplete="username"
+                aria-required="true"
+                aria-describedby="identifier-error"
+              />
+            </div>
+            <span class="field-error" id="identifier-error" role="alert"></span>
+          </div>
+
+          <!-- Password field -->
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">🔑</span>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                aria-required="true"
+                aria-describedby="password-error"
+              />
+              <button
+                type="button"
+                class="toggle-pass"
+                aria-label="Show or hide password"
+                onclick="togglePassword()"
+                id="passToggleBtn"
+              >👁</button>
+            </div>
+            <span class="field-error" id="password-error" role="alert"></span>
+          </div>
+
+          <!-- Remember me + Forgot -->
+          <div class="form-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" name="remember" />
+              Remember me
+            </label>
+            <a href="#" class="forgot-link" onclick="forgotPassword(event)">Forgot password?</a>
+          </div>
+
+          <!-- Sign In button -->
+          <button type="submit" class="btn-login" id="loginBtn" aria-live="polite">
+            <span class="btn-text">Sign In &rarr;</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+
+      <!-- ── DEMO ACCESS SECTION ──────────────────────── -->
+      <!--
+        ⚠️  DEMO MODE — These are local in-browser credentials only.
+        They are stored in browser LocalStorage, NOT in a real database.
+        Do NOT use these credentials on a production system.
+        Real authentication must be implemented via a secure backend
+        (e.g., AWS Cognito + API Gateway) before going live.
+      -->
+      <div class="demo-box" role="region" aria-label="Demo access credentials">
+        <div class="demo-box-header">
+          <span>⚡</span>
+          Demo Access
+          <span class="demo-badge">LOCAL ONLY</span>
+        </div>
+        <div class="demo-cred-list">
+
+          <!-- Faculty demo account -->
+          <div class="demo-cred-item">
+            <div class="dcol">
+              <span class="dlabel">👨‍🏫 Faculty Login</span>
+              <span class="dval">prof.sharma@apex.edu</span>
+              <span class="dval">faculty123</span>
+            </div>
+            <button
+              type="button"
+              class="demo-fill-btn"
+              aria-label="Fill faculty demo credentials"
+              onclick="fillDemo('faculty')"
+            >
+              Fill →
+            </button>
+          </div>
+
+          <hr style="border:none;border-top:1px dashed #c7d2fe;margin:4px 0;" />
+
+          <!-- Student demo account -->
+          <div class="demo-cred-item">
+            <div class="dcol">
+              <span class="dlabel">🧑‍🎓 Student Login (Reg: 21CS042)</span>
+              <span class="dval">aditi.rao@apex.edu</span>
+              <span class="dval">student123</span>
+            </div>
+            <button
+              type="button"
+              class="demo-fill-btn"
+              aria-label="Fill student demo credentials"
+              onclick="fillDemo('student')"
+            >
+              Fill →
+            </button>
+          </div>
+
+          <hr style="border:none;border-top:1px dashed #c7d2fe;margin:4px 0;" />
+
+          <!-- Low-attendance student demo -->
+          <div class="demo-cred-item">
+            <div class="dcol">
+              <span class="dlabel">⚠️ Student (Low Attendance — 21CS018)</span>
+              <span class="dval">rohan.sharma@apex.edu</span>
+              <span class="dval">student123</span>
+            </div>
+            <button
+              type="button"
+              class="demo-fill-btn"
+              aria-label="Fill low-attendance student demo credentials"
+              onclick="fillDemo('student-low')"
+            >
+              Fill →
+            </button>
+          </div>
+        </div>
+        <p class="demo-disclaimer">
+          🔐 Demo mode uses browser LocalStorage only — not connected to AWS.
+          No real student data is stored or transmitted.
+        </p>
+      </div>
+      <!-- /DEMO ACCESS -->
+
+    </div>
+  </section>
+</div>
+
+<!-- ── TOAST CONTAINER ────────────────────────────────── -->
+<div id="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+<!-- ── SCRIPTS ─────────────────────────────────────────── -->
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script>
+  /* ======================================================
+     LOGIN PAGE LOGIC
+     ====================================================== */
+
+  StorageService.init();
+
+  let currentRole = "faculty";
+
+  // On mobile, show a brand header since the hero panel is hidden
+  function checkMobileBrand() {
+    if (window.innerWidth <= 768) {
+      document.getElementById("mobileBrand").style.display = "block";
+    } else {
+      document.getElementById("mobileBrand").style.display = "none";
+    }
+  }
+  checkMobileBrand();
+  window.addEventListener("resize", checkMobileBrand);
+
+  // Switch between Faculty and Student role tabs
+  function switchRole(role) {
+    currentRole = role;
+    document.getElementById("tab-faculty").classList.toggle("active", role === "faculty");
+    document.getElementById("tab-student").classList.toggle("active", role === "student");
+    document.getElementById("tab-faculty").setAttribute("aria-selected", role === "faculty");
+    document.getElementById("tab-student").setAttribute("aria-selected", role === "student");
+
+    const label = document.getElementById("identifierLabel");
+    const input = document.getElementById("identifier");
+    if (role === "faculty") {
+      label.textContent = "Email or Faculty ID";
+      input.placeholder = "Enter email or faculty ID";
+    } else {
+      label.textContent = "Email or Register Number";
+      input.placeholder = "Enter email or register number (e.g. 21CS042)";
+    }
+    clearErrors();
+  }
+
+  // Toggle password visibility
+  function togglePassword() {
+    const pw = document.getElementById("password");
+    const btn = document.getElementById("passToggleBtn");
+    if (pw.type === "password") {
+      pw.type = "text";
+      btn.textContent = "🙈";
+      btn.setAttribute("aria-label", "Hide password");
+    } else {
+      pw.type = "password";
+      btn.textContent = "👁";
+      btn.setAttribute("aria-label", "Show password");
+    }
+  }
+
+  // Forgot password placeholder
+  function forgotPassword(e) {
+    e.preventDefault();
+    showToast("info", "Password Reset", "In demo mode, password reset is not available. Use the demo credentials shown below.");
+  }
+
+  // Auto-fill demo credentials
+  function fillDemo(type) {
+    if (type === "faculty") {
+      switchRole("faculty");
+      document.getElementById("identifier").value = "prof.sharma@apex.edu";
+      document.getElementById("password").value   = "faculty123";
+    } else if (type === "student") {
+      switchRole("student");
+      document.getElementById("identifier").value = "aditi.rao@apex.edu";
+      document.getElementById("password").value   = "student123";
+    } else if (type === "student-low") {
+      switchRole("student");
+      document.getElementById("identifier").value = "rohan.sharma@apex.edu";
+      document.getElementById("password").value   = "student123";
+    }
+    clearErrors();
+  }
+
+  // Client-side form validation
+  function validateForm() {
+    let valid = true;
+    const identifier = document.getElementById("identifier").value.trim();
+    const password   = document.getElementById("password").value.trim();
+
+    clearErrors();
+
+    if (!identifier) {
+      showFieldError("identifier-error", currentRole === "faculty"
+        ? "Please enter your email or Faculty ID."
+        : "Please enter your email or Register Number.");
+      document.getElementById("identifier").classList.add("error-field");
+      valid = false;
+    }
+
+    if (!password) {
+      showFieldError("password-error", "Please enter your password.");
+      document.getElementById("password").classList.add("error-field");
+      valid = false;
+    } else if (password.length < 6) {
+      showFieldError("password-error", "Password must be at least 6 characters.");
+      document.getElementById("password").classList.add("error-field");
+      valid = false;
+    }
+
+    return valid;
+  }
+
+  function showFieldError(id, msg) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.classList.add("visible");
+  }
+
+  function clearErrors() {
+    document.querySelectorAll(".field-error").forEach(el => {
+      el.textContent = ""; el.classList.remove("visible");
+    });
+    document.querySelectorAll(".error-field").forEach(el => {
+      el.classList.remove("error-field");
+    });
+  }
+
+  // Handle login form submit
+  async function handleLogin(e) {
+    e.preventDefault();
+    if (!validateForm()) return;
+
+    const btn = document.getElementById("loginBtn");
+    btn.classList.add("loading");
+
+    const identifier = document.getElementById("identifier").value.trim();
+    const password   = document.getElementById("password").value.trim();
+
+    // Simulate network latency for demo
+    await new Promise(r => setTimeout(r, 900));
+
+    // Demo-only authentication via LocalStorage
+    // In production: replace this with a POST to your AWS API Gateway endpoint
+    const user = StorageService.authenticateDemo(identifier, password, currentRole);
+
+    btn.classList.remove("loading");
+
+    if (!user) {
+      showToast("error", "Login Failed", "Incorrect credentials. Please check the demo access section below.");
+      document.getElementById("identifier").classList.add("error-field");
+      document.getElementById("password").classList.add("error-field");
+      return;
+    }
+
+    // Success — persist session and redirect to dashboard
+    StorageService.setCurrentUser(user);
+    showToast("success", "Login Successful", `Welcome back, ${user.name.split(" ")[0]}! Redirecting...`);
+
+    setTimeout(() => {
+      window.location.href = "index.html";
+    }, 1200);
+  }
+
+  // Toast notification helper (minimal version for login page)
+  function showToast(type, title, msg) {
+    const icons = { success: "✅", error: "❌", warning: "⚠️", info: "ℹ️" };
+    const container = document.getElementById("toast-container");
+    const toast = document.createElement("div");
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+      <span class="toast-icon">${icons[type] || "📢"}</span>
+      <div class="toast-content">
+        <div class="toast-title">${title}</div>
+        <div class="toast-msg">${msg}</div>
+      </div>
+      <button class="toast-close" aria-label="Dismiss notification" onclick="this.parentElement.remove()">×</button>
+    `;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 5000);
+  }
+
+  // If already logged in, redirect straight to dashboard
+  (function checkExistingSession() {
+    const existing = StorageService.getCurrentUser();
+    if (existing) {
+      window.location.href = "index.html";
+    }
+  })();
+</script>
+</body>
+</html>
