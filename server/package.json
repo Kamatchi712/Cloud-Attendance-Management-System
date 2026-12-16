@@ -1,0 +1,27 @@
+{
+  "name": "apex-cloudattendance-api",
+  "version": "1.0.0",
+  "description": "Backend REST API for Apex CloudAttendance — runs on AWS EC2 with DynamoDB via IAM role",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.600.0",
+    "@aws-sdk/lib-dynamodb": "^3.600.0",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "express-validator": "^7.1.0",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "author": "Apex Institute of Engineering & Technology",
+  "license": "ISC"
+}
