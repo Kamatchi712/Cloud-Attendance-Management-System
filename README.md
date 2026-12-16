@@ -1,136 +1,42 @@
-# ☁️ CloudAttendance – Cloud-Based Attendance Management System
+# CloudAttendance
 
-## 📌 Project Overview
+CloudAttendance is a browser-based attendance demo. Its current mode stores demo data in the browser's LocalStorage; the `server/` directory is reserved for a future API and is not needed to run the demo.
 
-CloudAttendance is a web-based attendance management system designed to simplify student attendance tracking and management.
-
-The project provides a user-friendly interface for managing student details, faculty information, subjects, and attendance records.
-
-It includes a local demo mode and a Node.js backend designed for AWS cloud integration.
-
-## 🛠️ Technologies Used
-
-- HTML5
-- CSS3
-- JavaScript
-- Node.js
-- Express.js
-- AWS Architecture
-- Amazon DynamoDB (backend integration design)
-- Amazon EC2
-- Amazon S3
-- Amazon CloudFront
-- Amazon CloudWatch
-
-## ✨ Features
-
-### Student Management
-- Add Student Details
-- View Student Information
-- Manage Student Records
-
-### Attendance Management
-- Mark Student Attendance
-- View Attendance Records
-- Calculate Attendance Percentage
-- Track Present and Absent Students
-
-### Faculty Management
-- Faculty Login Interface
-- Faculty Information Management
-
-### Subject Management
-- Manage Subject Details
-- Organize Subjects by Department and Semester
-
-### Cloud Integration Design
-- Node.js REST API
-- AWS DynamoDB Integration
-- AWS EC2 Backend Deployment Design
-- Amazon S3 Frontend Hosting Design
-- CloudWatch Monitoring Design
-
-## 📂 Project Structure
+## Project structure
 
 ```text
-Cloud-Attendance-Management-System/
-│
-├── css/
-│   └── style.css
-│
-├── docs/
-│   └── AWS-ARCHITECTURE.md
-│
-├── js/
-│   ├── app.js
-│   ├── config.js
-│   ├── data.js
-│   └── storage.js
-│
-├── server/
-│   ├── index.js
-│   └── package.json
-│
-├── index.html
-├── login.html
-└── README.md
+CloudAttendance/
+|-- index.html                 Dashboard entry point
+|-- login.html                 Login entry point
+|-- css/
+|   `-- style.css               Application styles
+|-- js/
+|   |-- config.js               App settings and storage keys
+|   |-- data.js                 Fictional demo seed data
+|   |-- storage.js              LocalStorage persistence and business logic
+|   `-- app.js                  Dashboard rendering and interactions
+|-- docs/
+|   `-- AWS-ARCHITECTURE.md     Future AWS deployment design
+`-- server/                     Reserved for a future backend
 ```
 
-## ▶️ How to Run the Project
+## Run locally
 
-### Frontend
+From the project root, start Python's built-in static file server:
 
-1. Download or clone this repository.
-2. Open the project folder.
-3. Open `login.html` in your web browser.
-4. Explore the attendance management interface.
-
-### Backend Setup
-
-1. Install Node.js (version 20 or above).
-2. Open the terminal inside the server folder.
-3. Install the dependencies:
-
-```bash
-npm install
+```powershell
+py -m http.server 8000
 ```
 
-4. Start the backend server:
+Open <http://localhost:8000/login.html>. Stop the server with `Ctrl+C`.
 
-```bash
-npm start
-```
+There is no build step or backend requirement for demo mode. Chart.js and some fonts and profile images load from external CDNs, so those assets need an internet connection.
 
-The backend server runs on port 5000 by default.
+## Demo accounts
 
-## ☁️ AWS Cloud Architecture
+| Role | Login | Password |
+| --- | --- | --- |
+| Faculty | `prof.sharma@apex.edu` | `faculty123` |
+| Student | `aditi.rao@apex.edu` or `21CS042` | `student123` |
 
-The project includes documentation for integrating the following AWS services:
-
-- Amazon EC2 – Backend server hosting
-- Amazon DynamoDB – Database storage
-- Amazon S3 – Frontend hosting
-- Amazon CloudFront – Content delivery
-- Amazon CloudWatch – Monitoring
-
-Refer to `docs/AWS-ARCHITECTURE.md` for deployment instructions.
-
-**Note:** AWS deployment is documented but is not included as a completed live deployment in this repository.
-
-## 🎯 Project Objective
-
-The main objective is to develop a digital attendance management solution that reduces manual attendance work and makes student attendance records easier to manage.
-
-## 🚀 Future Enhancements
-
-- Biometric Attendance Integration
-- QR Code-Based Attendance
-- AWS Cognito Authentication
-- Automated Attendance Reports
-- Email Notifications
-- Live Cloud Database Integration
-
-## 👩‍💻 Project Type
-
-Cloud Computing / Web Development Mini Project
-
+These credentials and the client-side login are for demonstration only, not production authentication.
